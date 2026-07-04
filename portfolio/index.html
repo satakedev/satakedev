@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>satake.dev</title>
+<meta name="description" content="satake — i make software that thinks. agents, mcp servers, ai-native products.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23e34a27'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23f5efe4' font-family='serif'%3E波%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0d1a;
+    --paper: #e8e4d8;
+    --dim: #8b93ad;
+    --faint: #3a4468;
+    --vermillion: #e34a27;
+    --foam: #dce8f2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  #sea {
+    position: fixed;
+    inset: 0;
+    display: block;
+  }
+  main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: clamp(24px, 6vw, 96px);
+    pointer-events: none;
+  }
+  main a, main .stamp { pointer-events: auto; }
+  main { text-shadow: 0 0 6px var(--ink), 0 0 14px var(--ink); } /* keep text legible over the waves */
+
+  .line { opacity: 0; animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  .line:nth-child(1) { animation-delay: 0.10s; }
+  .line:nth-child(2) { animation-delay: 0.25s; }
+  .line:nth-child(3) { animation-delay: 0.45s; }
+  .line:nth-child(4) { animation-delay: 0.60s; }
+  .line:nth-child(5) { animation-delay: 0.75s; }
+  .line:nth-child(6) { animation-delay: 0.90s; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .kicker {
+    color: var(--dim);
+    font-size: 13px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(34px, 7vw, 72px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin: 10px 0 6px;
+  }
+  h1 .tld { color: var(--vermillion); }
+  .role { color: var(--dim); max-width: 46ch; }
+
+  .projects { margin-top: clamp(28px, 5vh, 56px); }
+  .projects .label {
+    color: var(--faint);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .project { display: block; text-decoration: none; color: var(--paper); padding: 5px 0; width: fit-content; }
+  .project .name { font-weight: 500; }
+  .project .desc { color: var(--dim); }
+  .project .arrow { color: var(--faint); transition: color 0.2s, transform 0.2s; display: inline-block; }
+  .project:hover .name { color: var(--vermillion); }
+  .project:hover .arrow { color: var(--vermillion); transform: translateX(4px); }
+
+  nav { margin-top: clamp(28px, 5vh, 56px); display: flex; flex-wrap: wrap; gap: 14px 26px; }
+  nav a {
+    color: var(--paper);
+    text-decoration: none;
+    border-bottom: 1px solid var(--faint);
+    padding: 6px 0 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: var(--vermillion); border-color: var(--vermillion); }
+
+  .stamp {
+    position: fixed;
+    right: clamp(20px, 5vw, 64px);
+    bottom: clamp(20px, 6vh, 56px);
+    width: 52px;
+    height: 52px;
+    background: var(--vermillion);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    border-radius: 6px;
+    transform: rotate(-4deg);
+    box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px var(--vermillion);
+    user-select: none;
+    z-index: 1;
+    opacity: 0;
+    animation: rise 0.9s 1.1s forwards;
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 13.5px; }
+    .kicker { font-size: 11px; letter-spacing: 0.25em; }
+    .role { max-width: 100%; }
+    .project { padding: 8px 0; }
+    .project .desc { display: block; padding-left: 2ch; }
+    .project .arrow { display: none; }
+    /* in-flow stamp: fixed position would float over text while scrolling */
+    .stamp {
+      position: static;
+      width: 42px;
+      height: 42px;
+      font-size: 22px;
+      margin: 4px 0 32px 24px;
+    }
+  }
+  @media (max-height: 620px) {
+    .projects, nav { margin-top: 20px; }
+    h1 { font-size: clamp(28px, 6vh, 48px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .line, .stamp { animation-duration: 0.01s; animation-delay: 0s; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="sea" aria-hidden="true"></canvas>
+
+<main>
+  <p class="line kicker">brazil · utc-3</p>
+  <h1 class="line">satake<span class="tld">.dev</span></h1>
+  <p class="line role">i make software that thinks. agents, mcp servers, ai-native products.</p>
+
+  <div class="line projects">
+    <p class="label">currently building</p>
+    <a class="project" href="https://yatagarasu.satake.dev/" target="_blank" rel="noopener">
+      <span class="name">yatagarasu</span> <span class="desc">— self-hosted log aggregator, live tail, mcp server</span> <span class="arrow">→</span>
+    </a>
+    <a class="project" href="https://omoikane.satake.dev/" target="_blank" rel="noopener">
+      <span class="name">omoikane</span> <span class="desc">— spec-driven development kanban for ai agents</span> <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <nav class="line">
+    <a href="https://github.com/satakedev" target="_blank" rel="noopener">github</a>
+    <a href="https://www.linkedin.com/in/matheus-satake/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://x.com/satakedev" target="_blank" rel="noopener">x</a>
+  </nav>
+</main>
+
+<div class="stamp" title="nami — wave">波</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById("sea");
+  const ctx = canvas.getContext("2d");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Character ramp: calm water -> crest foam
+  const RAMP = " ·.:-~=≈≋#";
+  const CELL_W = 11;
+  const CELL_H = 18;
+
+  // Palette from deep water to foam (matches CSS vars)
+  const COLORS = ["#151d3d", "#22315e", "#31497f", "#45659c", "#6f93b8", "#a9c6d9", "#dce8f2"];
+
+  let cols = 0, rows = 0, dpr = 1;
+  const pointer = { x: -1e4, y: -1e4, energy: 0 };
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = `500 14px "IBM Plex Mono", monospace`;
+    ctx.textBaseline = "top";
+    cols = Math.ceil(innerWidth / CELL_W);
+    rows = Math.ceil(innerHeight / CELL_H);
+  }
+
+  addEventListener("resize", resize);
+  addEventListener("pointermove", (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.energy = Math.min(pointer.energy + 0.15, 1);
+  });
+  addEventListener("pointerdown", () => { pointer.energy = 1; });
+
+  function waveValue(x, y, t) {
+    // Layered swells travelling at different speeds and angles
+    let v = 0;
+    v += Math.sin(x * 0.06 + y * 0.42 - t * 1.1 + Math.sin(x * 0.015 - t * 0.35) * 3);
+    v += 0.55 * Math.sin(x * 0.16 + t * 0.7 + y * 0.2);
+    v += 0.35 * Math.sin(y * 0.85 - t * 1.6 + x * 0.03);
+    return v / 1.9; // roughly -1..1
+  }
+
+  function render(timeMs) {
+    const t = reducedMotion ? 40 : timeMs / 1000;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+    // Ocean rises from ~35% of the viewport down to full strength at the bottom
+    const horizon = rows * 0.35;
+
+    for (let row = 0; row < rows; row++) {
+      const depth = Math.max(0, (row - horizon) / (rows - horizon)); // 0 above horizon
+      if (depth <= 0) continue;
+      const py = row * CELL_H;
+
+      for (let col = 0; col < cols; col++) {
+        const px = col * CELL_W;
+
+        let v = waveValue(col, row, t) * 0.5 + 0.5; // 0..1
+        v = Math.pow(v, 1.35); // gamma: kill faint noise, keep crests
+        v *= 0.15 + 1.05 * depth; // calm horizon, dense deep water
+
+        // Pointer ripple
+        if (pointer.energy > 0.01) {
+          const dx = px - pointer.x;
+          const dy = py - pointer.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const falloff = Math.exp(-dist / 130);
+          v += pointer.energy * falloff * 0.6 * Math.sin(dist * 0.06 - t * 5);
+        }
+
+        v = Math.min(Math.max(v, 0), 1);
+        const idx = Math.min(RAMP.length - 1, Math.floor(v * RAMP.length));
+        if (idx === 0) continue;
+
+        ctx.fillStyle = COLORS[Math.min(COLORS.length - 1, Math.floor(v * COLORS.length))];
+        ctx.fillText(RAMP[idx], px, py);
+      }
+    }
+
+    pointer.energy *= 0.985;
+    if (!reducedMotion) requestAnimationFrame(render);
+  }
+
+  resize();
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
